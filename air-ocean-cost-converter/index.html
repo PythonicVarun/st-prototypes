@@ -1,0 +1,142 @@
+<!doctype html><html lang=en><meta charset=UTF-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Air 2 Ocean Cost Converter — Logistics Decision Engine</title>
+<script>(function(){const e=localStorage.getItem("theme");e!=="dark"&&document.documentElement.classList.add("light-theme")})()</script><link rel=stylesheet href=index.css><link rel=preconnect href=https://fonts.googleapis.com><link rel=preconnect href=https://fonts.gstatic.com crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel=stylesheet><link rel=icon href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚓</text></svg>"><div class=app-container><header class=app-header><div class=header-brand><div class=brand-icon>⚓</div><div class=brand-text><h1>Air 2 Ocean</h1><span class=brand-badge>Cost Conversion Engine</span></div></div><div class=header-actions><button id=btn-configure-api class="btn btn-secondary" onclick=window.openConfigModal()>
+<span class=btn-icon>⚙️</span> API Settings
+</button>
+<button id=theme-toggle class=theme-toggle-btn aria-label="Toggle theme" onclick=window.toggleTheme(event)>
+<span class=sun-icon>☀️</span>
+<span class=moon-icon>🌙</span></button></div></header><div class=view-switcher style="padding:0 2rem;margin-top:1rem;display:flex;gap:.5rem;border-bottom:1px solid var(--panel-border)"><button class="view-tab-btn active" id=view-tab-calculator style="padding:.75rem 1.5rem;font-weight:600;font-size:.9rem;background:0 0;border:none;border-bottom:2px solid var(--primary);color:var(--text-primary);cursor:pointer;transition:all .2s">
+Single Shipment Calculator
+</button>
+<button class=view-tab-btn id=view-tab-dashboard style="padding:.75rem 1.5rem;font-weight:600;font-size:.9rem;background:0 0;border:none;border-bottom:2px solid transparent;color:var(--text-secondary);cursor:pointer;transition:all .2s">
+Manager Portfolio Dashboard</button></div><div id=view-container-calculator class="view-container active"><main class=main-grid><section class="control-panel panel"><div class=panel-header><h2>Shipment Profile</h2><p class=panel-subtitle>Define cargo dimensions and shipping parameters</div><div class=panel-body><div class=preset-section><label class=section-label>Load Preset Cargo</label><div class=preset-grid><button class="preset-btn active" data-preset=chips>
+<span class=preset-icon>⚡</span>
+<span class=preset-name>Microchips</span>
+</button>
+<button class=preset-btn data-preset=apparel>
+<span class=preset-icon>👕</span>
+<span class=preset-name>Apparel</span>
+</button>
+<button class=preset-btn data-preset=auto>
+<span class=preset-icon>🚗</span>
+<span class=preset-name>Auto Parts</span>
+</button>
+<button class=preset-btn data-preset=medical>
+<span class=preset-icon>🏥</span>
+<span class=preset-name>Med Devices</span></button></div></div><form id=calculator-form onsubmit=event.preventDefault()><div class=form-group-section><h3 class=group-title>1. Cargo Dimensions</h3><div class=form-grid><div class=form-group><label for=cargo-weight>Gross Weight (kg)</label>
+<input type=number id=cargo-weight class=input-control min=1 step=any required></div><div class=form-group><label for=cargo-volume>Volume (CBM)</label>
+<input type=number id=cargo-volume class=input-control min=0.01 step=any required></div><div class="form-group full-width"><label for=cargo-value>Cargo Value (USD, $)</label><div class=input-prefix-container><span class=input-prefix>$</span>
+<input type=number id=cargo-value class=input-control min=1 step=any required></div></div></div></div><div class=form-group-section><h3 class=group-title>2. Air Freight Estimators</h3><div class=form-grid><div class=form-group><label for=air-rate>Air Rate ($/kg)</label>
+<input type=number id=air-rate class=input-control min=0 step=any required></div><div class=form-group><label for=air-fuel>Fuel Surcharge ($/kg)</label>
+<input type=number id=air-fuel class=input-control min=0 step=any required></div><div class="form-group full-width"><label for=air-handling>Flat Security & Handling Fee
+                    ($)</label><div class=input-prefix-container><span class=input-prefix>$</span>
+<input type=number id=air-handling class=input-control min=0 step=any required></div></div></div></div><div class=form-group-section><h3 class=group-title>3. Ocean Freight Estimators (LCL)</h3><div class=form-grid><div class=form-group><label for=ocean-rate>LCL Rate ($/CBM)</label>
+<input type=number id=ocean-rate class=input-control min=0 step=any required></div><div class=form-group><label for=ocean-handling>Port Handling Fee ($)</label>
+<input type=number id=ocean-handling class=input-control min=0 step=any required></div><div class="form-group full-width"><label for=ocean-customs>Customs Clearance & Local Fee
+                       ($)</label><div class=input-prefix-container><span class=input-prefix>$</span>
+<input type=number id=ocean-customs class=input-control min=0 step=any required></div></div></div><div id=fcl-optimization-warning class="alert-message hidden" style="background:rgba( 99,102,241,.08 );border-color:rgba( 99,102,241,.2 );color:var(--text-primary);margin-top:.75rem"><strong>💡 FCL Opportunity:</strong>
+Volume exceeds 15 CBM. In real-world
+scenarios, booking a dedicated 20ft
+container (FCL) at a flat rate is
+typically more cost-effective than LCL
+pricing.</div></div><div class=form-group-section><h3 class=group-title>4. Transit Times & Carrying Costs
+                 </h3><div class=form-grid><div class=form-group><label for=air-transit>Air Transit (Days)</label>
+<input type=number id=air-transit class=input-control min=1 step=1 required></div><div class=form-group><label for=ocean-transit>Ocean Transit (Days)</label>
+<input type=number id=ocean-transit class=input-control min=1 step=1 required></div><div class="form-group full-width"><label for=carrying-cost>Annual Inventory Carrying Cost
+(%)</label><div class=input-suffix-container><input type=number id=carrying-cost class=input-control min=0 max=100 step=any required>
+<span class=input-suffix>%</span></div></div></div></div></form></div></section><section class="results-panel panel"><div class=panel-header><h2>Financial Comparison</h2><p class=panel-subtitle>Freight savings vs. inventory carrying cost
+trade-off</div><div class=panel-body><div class=metrics-grid><div class="metric-card primary"><span class=metric-label>Net Direct Savings</span>
+<span class=metric-value id=net-direct-savings>$0.00</span>
+<span class="metric-trend text-muted">Freight only</span></div><div class="metric-card highlight"><span class=metric-label>True Economic Savings</span>
+<span class=metric-value id=true-economic-savings>$0.00</span>
+<span class=metric-trend id=savings-trend-indicator>With carrying cost</span></div><div class="metric-card warning"><span class=metric-label>Carrying Penalty</span>
+<span class=metric-value id=carrying-penalty>$0.00</span>
+<span class="metric-trend text-muted">For delay days</span></div></div><div id=chargeable-weights-bar class=chargeable-weights-bar><div><strong>Air Chargeable Weight:</strong>
+<span id=val-air-chargeable>0 kg</span>
+<span class=calc-formula id=lbl-air-formula></span></div><div><strong>Ocean Chargeable Measure:</strong>
+<span id=val-ocean-chargeable>0 CBM</span>
+<span class=calc-formula id=lbl-ocean-formula></span></div></div><div class=chart-container><div class=chart-header><h3>Cost Breakdown ($)</h3><div class=chart-legend><div class=legend-item><span class="legend-dot air-freight"></span>
+Freight (Air)</div><div class=legend-item><span class="legend-dot ocean-freight"></span>
+Freight (Ocean)</div><div class=legend-item><span class="legend-dot carrying"></span>
+Carrying Cost</div></div></div><div class=svg-wrapper><svg id="cost-chart" width="100%" height="240" viewBox="0 0 500 240" preserveAspectRatio="none"><defs><linearGradient id="air-freight-grad" x1="0" y1="0" x2="0" y2="100%"><stop offset="0" stop-color="var(--air-accent)"/><stop offset="100%" stop-color="var(--air-accent)" stop-opacity=".2"/></linearGradient><linearGradient id="ocean-freight-grad" x1="0" y1="0" x2="0" y2="100%"><stop offset="0" stop-color="var(--ocean-accent)"/><stop offset="100%" stop-color="var(--ocean-accent)" stop-opacity=".2"/></linearGradient><linearGradient id="carrying-grad" x1="0" y1="0" x2="0" y2="100%"><stop offset="0" stop-color="var(--carrying-accent)"/><stop offset="100%" stop-color="var(--carrying-accent)" stop-opacity=".1"/></linearGradient></defs><line x1="80" y1="40" x2="480" y2="40" class="chart-grid-line"/><line x1="80" y1="110" x2="480" y2="110" class="chart-grid-line"/><line x1="80" y1="180" x2="480" y2="180" class="chart-grid-line"/><text x="70" y="45" class="chart-grid-label" id="grid-label-top">$10k</text><text x="70" y="115" class="chart-grid-label" id="grid-label-mid">$5k</text><text x="70" y="185" class="chart-grid-label">0</text><g class="bar-group" id="bar-air"><rect x="150" y="180" width="60" height="0" class="bar-segment air-freight" id="rect-air-freight"/><rect x="150" y="180" width="60" height="0" class="bar-segment carrying" id="rect-air-carrying"/><text x="180" y="210" class="bar-label">Air</text></g><g class="bar-group" id="bar-ocean"><rect x="320" y="180" width="60" height="0" class="bar-segment ocean-freight" id="rect-ocean-freight"/><rect x="320" y="180" width="60" height="0" class="bar-segment carrying" id="rect-ocean-carrying"/><text x="350" y="210" class="bar-label">Ocean</text></g><text x="180" y="170" class="bar-value-label" id="lbl-air-total">$0</text><text x="350" y="170" class="bar-value-label" id="lbl-ocean-total">$0</text></svg></div></div><div class=breakeven-section><div class=breakeven-header><h3>Transit Delay Breakeven Analysis</h3><span class=breakeven-badge id=breakeven-days-badge>0.0 Days</span></div><p class=breakeven-desc>Maximum days of delay tolerated for ocean
+transit before the inventory carrying cost
+overrides the direct freight savings of
+<span id=freight-savings-inline>$0.00</span>.<div class=breakeven-gauge-container style=position:relative;margin-top:1.5rem;margin-bottom:.5rem><span id=lbl-ocean-actual-marker style="position:absolute;top:-1.25rem;font-size:.65rem;font-weight:700;transform:translateX(-50%);transition:left .6s ease;white-space:nowrap">Ocean (0d)</span><div class=breakeven-gauge-bar><div class=breakeven-gauge-fill id=breakeven-gauge-fill></div><div class=breakeven-gauge-marker id=breakeven-gauge-marker></div></div><div class=breakeven-gauge-labels style=margin-top:.15rem><span>Air (0d)</span>
+<span id=lbl-breakeven-limit style="position:absolute;transform:translateX(-50%);font-weight:700;color:var(--text-primary);transition:left .6s ease;white-space:nowrap">Limit</span>
+<span id=lbl-gauge-end>Max</span></div></div></div><div class=agentic-section><div class=agentic-header><div class=agentic-title-row><span class=agentic-icon>🤖</span><div><h3>Logistics Optimizer Agent</h3><p class=agentic-subtitle>Draft conversion proposal & risk
+                            evaluation</div></div><button id=btn-run-agent class="btn btn-primary">
+Generate Proposal</button></div><div id=agent-loader class="agent-loader hidden"><div class=spinner></div><span id=agent-status-text>Drafting executive conversion proposal
+email...</span></div><div id=api-warning class="alert-message hidden"><strong>⚠️ API Key Not Configured:</strong>
+Please click
+<a href=# onclick="return window.openConfigModal(),!1">API Settings</a>
+in the top right to configure your LLM
+endpoint.</div><div id=proposal-container class="proposal-container hidden"><div class=proposal-header><span class=proposal-badge>DRAFT EMAIL PROPOSAL</span><div class=proposal-actions><button id=btn-copy-proposal class=btn-icon-only title="Copy to Clipboard">
+📋</button></div></div><textarea id=proposal-textarea class=proposal-textarea rows=12></textarea></div></div><div class=report-actions><button id=btn-export-pdf class="btn btn-secondary full-width">
+🖨️ Export PDF Business Report</button></div></div></section></main></div><div id=view-container-dashboard class="view-container hidden" style="padding:1.5rem 2rem"><div id=csv-status-banner style="background:rgba(255,193,7,8%);border:1px solid rgba(255,193,7,.2);padding:.75rem 1.25rem;border-radius:8px;margin-bottom:1.5rem;display:flex;align-items:center;justify-content:space-between;font-size:.85rem;color:var(--text-primary);transition:all .3s ease"><div style=display:flex;align-items:center;gap:.5rem><span id=csv-status-icon>ℹ️</span>
+<span id=csv-status-text>Loading shipment data...</span></div><button id=btn-banner-upload class="btn btn-secondary" style="padding:.35rem .8rem;font-size:.75rem" onclick='document.getElementById("csv-file-input").click()'>
+Upload CSV</button></div><div class=dashboard-controls style=display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem><div style=display:flex;align-items:center;gap:1rem;flex-wrap:wrap><span style=font-weight:600;color:var(--text-secondary);font-size:.9rem>Select Portfolio Scenario:</span><div class=toggle-group style="display:flex;background:rgba(0,0,0,.15);border:1px solid var(--panel-border);border-radius:6px;padding:.2rem;gap:.25rem"><button class="toggle-btn active" data-scenario=mix style="padding:.45rem 1rem;border:none;background:var(--primary);color:#fff;cursor:pointer;border-radius:4px;font-weight:600;font-size:.8rem;transition:all .2s">
+Current Optimized Mix
+</button>
+<button class=toggle-btn data-scenario=all-air style="padding:.45rem 1rem;border:none;background:0 0;color:var(--text-secondary);cursor:pointer;border-radius:4px;font-weight:600;font-size:.8rem;transition:all .2s">
+All Shipped by Air (Historical)
+</button>
+<button class=toggle-btn data-scenario=all-ocean style="padding:.45rem 1rem;border:none;background:0 0;color:var(--text-secondary);cursor:pointer;border-radius:4px;font-weight:600;font-size:.8rem;transition:all .2s">
+All Shipped by Ocean (Historical)</button></div><div style=display:flex;align-items:center;gap:.5rem;margin-left:.5rem><button id=btn-upload-csv class="btn btn-secondary" style="padding:.45rem 1rem;font-size:.8rem;display:flex;align-items:center;gap:.4rem;height:34px">
+📤 Upload CSV
+</button>
+<input type=file id=csv-file-input accept=.csv style=display:none></div></div><div style=font-size:.85rem;color:var(--text-secondary);font-weight:500>*Click any red box to analyze and convert it to the
+optimal channel.</div></div><div class=portfolio-kpis style=display:flex;gap:1rem;margin-bottom:1.5rem;flex-wrap:wrap><div class=metric-card style="flex:1;min-width:200px;background:rgba(255,255,255,2%);border:1px solid var(--panel-border);border-radius:8px;padding:1rem;display:flex;flex-direction:column;gap:.25rem"><span style=font-size:.8rem;color:var(--text-secondary);font-weight:500>Total Portfolio Shipments</span>
+<span id=kpi-total-shipments style=font-size:1.5rem;font-weight:700;color:var(--text-primary)>120</span>
+<span style=font-size:.72rem;color:var(--text-secondary)>Q1-Q2 2026 Logistics Run</span></div><div class=metric-card style="flex:1;min-width:200px;background:rgba(255,255,255,2%);border:1px solid var(--panel-border);border-radius:8px;padding:1rem;display:flex;flex-direction:column;gap:.25rem"><span style=font-size:.8rem;color:var(--text-secondary);font-weight:500>Total Logistics Cost</span>
+<span id=kpi-total-cost style=font-size:1.5rem;font-weight:700;color:var(--text-primary)>$18.4M</span>
+<span id=kpi-total-cost-sub style=font-size:.72rem;color:var(--success);font-weight:500>Saved $2.1M vs. Baseline</span></div><div class="metric-card highlight" style="flex:1;min-width:200px;background:rgba(59,130,246,5%);border:1px solid var(--primary);border-radius:8px;padding:1rem;display:flex;flex-direction:column;gap:.25rem"><span style=font-size:.8rem;color:var(--primary-hover);font-weight:600>Remaining Savings Potential</span>
+<span id=kpi-remaining-savings style=font-size:1.5rem;font-weight:700;color:var(--text-primary)>$2.1M</span>
+<span style=font-size:.72rem;color:var(--text-secondary)>Through optimal routing adjustments</span></div><div class=metric-card style="flex:1;min-width:200px;background:rgba(255,255,255,2%);border:1px solid var(--panel-border);border-radius:8px;padding:1rem;display:flex;flex-direction:column;gap:.25rem"><span style=font-size:.8rem;color:var(--text-secondary);font-weight:500>Portfolio CO2 Footprint</span>
+<span id=kpi-carbon style=font-size:1.5rem;font-weight:700;color:var(--text-primary)>1,850 Tons</span>
+<span id=kpi-carbon-sub style=font-size:.72rem;color:var(--success);font-weight:500>-12% Carbon emissions</span></div></div><div class=chart-frame style="position:relative;margin-bottom:2rem;background:var(--panel-bg);border:1px solid var(--panel-border);border-radius:12px;padding:.75rem;box-shadow:var(--shadow-sm)"><div class=heatmap-legend style="display:flex;gap:1.5rem;align-items:center;padding:.5rem .75rem .75rem;border-bottom:1px solid var(--panel-border);margin-bottom:.75rem;font-size:.8rem;color:var(--text-secondary);flex-wrap:wrap"><span style=font-weight:600;color:var(--text-primary)>Heatmap Legend:</span><div style=display:flex;align-items:center;gap:.4rem><span style=width:12px;height:12px;border-radius:3px;background-color:var(--color-optimal);display:inline-block></span>
+<span>Optimal Routing (Green)</span></div><div style=display:flex;align-items:center;gap:.4rem><span style="width:12px;height:12px;border-radius:3px;background-color:var( --color-suboptimal-low );display:inline-block"></span>
+<span>Suboptimal (Savings Potential ≤ $20k)</span></div><div style=display:flex;align-items:center;gap:.4rem><span style="width:12px;height:12px;border-radius:3px;background-color:var( --color-suboptimal-high );display:inline-block"></span>
+<span>Critical Suboptimal (Savings Potential >
+$20k)</span></div></div><svg id="impact-heatmap" style="display:block;width:100%;height:600px;min-height:600px;border-radius:8px;background:rgba(0,0,0,.1)"/></div></div></div><div id=print-report-container class=print-only><div class=print-header><div class=print-logo>⚓ Air 2 Ocean Cost Converter</div><div class=print-title>EXECUTIVE CARGO SWITCH RECOMMENDATION REPORT</div><div class=print-date id=print-current-date>Date: June 25, 2026</div></div><div class=print-divider></div><div class=print-section><h3>1. Cargo & Transit Profile</h3><table class=print-table><thead><tr><th>Cargo Parameter<th>Value<th>Shipping Factor<th>Air Freight<th>Ocean Freight (LCL)<tbody><tr><td><strong>Gross Weight</strong><td><span id=print-weight>500 kg</span><td><strong>Transit Days</strong><td><span id=print-air-days>3 Days</span><td><span id=print-ocean-days>22 Days</span><tr><td><strong>Volume</strong><td><span id=print-volume>1.2 CBM</span><td><strong>Chargeable Measure</strong><td><span id=print-air-chargeable>500 kg</span><td><span id=print-ocean-chargeable>1.2 CBM</span><tr><td><strong>Cargo Value</strong><td><span id=print-value>$250,000</span><td><strong>Carrying Cost (Annual)</strong><td colspan=2 style=text-align:center><span id=print-carrying-rate>18.00%</span></table></div><div class=print-section><h3>2. Financial & Economic Analysis</h3><table class=print-table><thead><tr><th>Cost Element<th>Air Freight<th>Ocean Freight (LCL)<th>Variance / Penalty<tbody><tr><td><strong>Base Freight & Surcharges</strong><td><span id=print-air-freight-cost>$0.00</span><td><span id=print-ocean-freight-cost>$0.00</span><td class=savings-text><span id=print-freight-savings>-$0.00</span><tr><td><strong>Inventory Carrying Cost</strong><td><span id=print-air-carrying-cost>$0.00</span><td><span id=print-ocean-carrying-cost>$0.00</span><td class=penalty-text><span id=print-carrying-penalty>+$0.00</span><tr class=highlight-row><td><strong>Total Economic Cost</strong><td><strong id=print-air-total-cost>$0.00</strong><td><strong id=print-ocean-total-cost>$0.00</strong><td><strong id=print-total-savings class=savings-text>$0.00</strong></table></div><div class="print-section print-avoid-break"><h3>3. Economic Feasibility & Delay Tolerance</h3><div class=print-bullet-point id=print-bullet-direct-wrap><strong>Net Direct Savings (Freight Only):</strong>
+<span id=print-bullet-direct>$0.00</span> saved by routing
+through ocean.</div><div class=print-bullet-point id=print-bullet-true-wrap><strong>True Economic Savings (Including Time Value):</strong>
+<span id=print-bullet-true>$0.00</span> saved after
+accounting for tied-up capital.</div><div class=print-bullet-point><strong>Daily Carrying Cost:</strong>
+<span id=print-bullet-daily>$0.00</span>/day tied up in
+transit.</div><div class=print-bullet-point><strong>Transit Delay Breakeven:</strong>
+<span id=print-bullet-breakeven>0.0 Days</span>. The ocean
+shipment can tolerate up to an additional
+<strong><span id=print-bullet-breakeven-limit>0.0</span>
+days</strong>
+of delay beyond the scheduled transit time before carrying
+costs exceed freight savings.</div><div id=print-fcl-warning class="print-bullet-point hidden" style="color:var(--text-primary);margin-top:.5rem;background:rgba(99,102,241,5%);padding:.5rem;border-left:3px solid var(--carrying-accent);border-radius:4px"><strong>💡 FCL Opportunity:</strong> Volume exceeds 15 CBM.
+In real-world scenarios, booking a dedicated 20ft container
+(FCL) at a flat rate is typically more cost-effective than
+LCL pricing.</div></div><div class="print-section print-avoid-break" id=print-proposal-section><h3>4. Executive Recommendation & Action Plan</h3><div class=print-proposal-text id=print-proposal-content>No proposal generated. Run the Logistics Optimizer Agent on
+the dashboard to populate this section.</div></div><div class=print-footer>Report generated on
+<span id=print-timestamp>June 25, 2026</span> via Air 2 Ocean
+Cost Converter. Confidential.</div></div><div id=config-modal class="modal-overlay hidden"><div class=modal-card><div class=modal-header><h3>Configure LLM API Settings</h3><button class=modal-close onclick=window.closeConfigModal()>
+&#215;</button></div><div class=modal-body><p class=modal-info-text>Configure your OpenAI-compatible LLM endpoint settings.
+An API key is required to execute the Logistics
+Optimizer Agent.<div class=form-group><label for=api-base-url>API Base URL</label>
+<input class=input-control id=api-base-url placeholder=https://api.openai.com/v1></div><div class=form-group><label for=api-key>API Key</label>
+<input type=password class=input-control id=api-key placeholder=sk-...></div><div class="form-group hidden" style=display:none><label for=model-config-type>Model Assignment</label>
+<select class=select-control id=model-config-type onchange=window.toggleModelConfigType()><option value=single selected>Single Model for All Agents<option value=multi>Advanced: Different Model per Agent</select></div><div id=single-model-field class=form-group><label for=api-model>Model Name</label>
+<input class=input-control id=api-model placeholder=gpt-5.4-nano></div><div id=multi-model-fields class=hidden style=display:flex;flex-direction:column;gap:.75rem><div class=form-group><label for=model-intake>Intake Agent Model</label>
+<input class=input-control id=model-intake placeholder=gpt-5.4-nano></div><div class=form-group><label for=model-rca>RCA Investigator Model</label>
+<input class=input-control id=model-rca placeholder=gpt-5.4-nano></div><div class=form-group><label for=model-capa>CAPA Planner Model</label>
+<input class=input-control id=model-capa placeholder=gpt-5.4-nano></div><div class=form-group><label for=model-auditor>Auditor Model</label>
+<input class=input-control id=model-auditor placeholder=gpt-5.4-nano></div><div class=form-group><label for=model-email>Logistics Optimizer Model</label>
+<input class=input-control id=model-email placeholder=gpt-5.4-nano></div></div></div><div class=modal-footer><button class="btn btn-secondary" onclick=window.closeConfigModal()>
+Cancel
+</button>
+<button class="btn btn-primary" onclick=window.saveConfigSettings()>
+Save Settings</button></div></div></div><div id=treemap-modal class="modal-overlay hidden" style=position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.7);z-index:1000;display:flex;align-items:center;justify-content:center;pointer-events:auto><div class=modal-content style="background:var(--panel-bg);border:1px solid var(--panel-border);border-radius:12px;max-width:480px;width:90%;padding:1.75rem;box-shadow:0 20px 25px -5px rgba(0,0,0,.4);display:flex;flex-direction:column;gap:1rem"><div style=display:flex;justify-content:space-between;align-items:flex-start><div><h3 id=modal-item-name style=margin:0;font-size:1.25rem;color:var(--text-primary);font-weight:700>Item Name</h3><p id=modal-item-category style="font-size:.72rem;text-transform:uppercase;color:var(--text-secondary);margin:.15rem 0 0;font-weight:700;letter-spacing:.05em"></div><span id=modal-badge-status class=item-status-badge style="font-size:.7rem;font-weight:600;padding:.15rem .5rem;border-radius:4px">Status</span></div><div style="margin:.5rem 0;font-size:.85rem;display:flex;flex-direction:column;gap:.75rem"><div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--panel-border);padding-bottom:.5rem"><span style=color:var(--text-secondary)>Current Shipping Channel:</span>
+<strong id=modal-current-channel style=color:var(--text-primary)>Air</strong></div><div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--panel-border);padding-bottom:.5rem"><span style=color:var(--text-secondary)>Optimal Shipping Channel:</span>
+<strong id=modal-optimal-channel style=color:var(--success)>Ocean LCL</strong></div><div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--panel-border);padding-bottom:.5rem"><span style=color:var(--text-secondary)>Cargo Value & Carry Rate:</span>
+<strong id=modal-value-rate style=color:var(--text-primary)>$250,000 @ 18%</strong></div><div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--panel-border);padding-bottom:.5rem"><span style=color:var(--text-secondary)>Weight / Volume:</span>
+<strong id=modal-weight-volume style=color:var(--text-primary)>1,200 kg / 4.5 CBM</strong></div><div style=display:flex;justify-content:space-between;padding-bottom:.25rem><span style=color:var(--text-secondary) id=modal-savings-label>Direct Cost Savings Gap:</span>
+<strong id=modal-savings-gap style=font-size:1rem;font-weight:700>$0.00</strong></div></div><div style="display:flex;justify-content:flex-end;gap:.75rem;border-top:1px solid var(--panel-border);padding-top:1rem;margin-top:.5rem"><button class="btn btn-secondary" onclick=window.closeTreemapModal() style="padding:.5rem 1rem">
+Close
+</button>
+<button class="btn btn-primary" id=btn-modal-convert style="padding:.5rem 1.25rem">
+Convert to Optimal</button></div></div></div><div id=tooltip role=tooltip aria-hidden=true></div><script type=module src="app.js?v=1"></script>
