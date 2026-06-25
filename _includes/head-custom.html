@@ -1,0 +1,16 @@
+<script type="module">
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+
+    mermaid.initialize({ startOnLoad: false });
+
+    const nodes = [];
+    for (const el of document.querySelectorAll("code.language-mermaid")) {
+        const pre = document.createElement("pre");
+        pre.className = "mermaid";
+        pre.textContent = el.textContent;
+        (el.closest("pre") ?? el).replaceWith(pre);
+        nodes.push(pre);
+    }
+
+    if (nodes.length) await mermaid.run({ nodes });
+</script>
